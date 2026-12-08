@@ -1,0 +1,332 @@
+/* theme.css - Dark Mode, toggle button and gallery hover (added for JavaScript features) */
+
+/* ---------- Toggle button ---------- */
+.theme-toggle {
+    border: 1px solid #b9b2aa;
+    background: transparent;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 16px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.theme-toggle:hover { transform: rotate(20deg) scale(1.1); background: rgba(128,128,128,0.2); }
+.theme-floating { position: fixed; top: 15px; right: 15px; margin: 0; z-index: 10; background: #fff; }
+
+/* ---------- Gallery card hover ---------- */
+.product-grid article, .items article, .gift-grid article {
+    padding: 12px;
+    margin: -12px;
+    border-radius: 8px;
+    transition: background-color 0.4s ease, transform 0.4s ease;
+}
+.product-grid article.card-hover, .items article.card-hover, .gift-grid article.card-hover {
+    background-color: #C4C3D0;      /* same lavender used on the site */
+    transform: translateY(-4px);
+}
+
+/* ---------- Dark mode ---------- */
+body, header, footer, .utility, .hero, .hero-copy, .feature-copy, .intro, .products, .newsletter,
+.selection, .gift-grid, .message, .opening, .story, .craft, .quote, .banner, .mast, .values, .corporate {
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body.dark-mode { background-color: #1b1918 !important; }
+
+/* page sections */
+body.dark-mode header, body.dark-mode .header { background-color: #242120 !important; border-color: #3a3532 !important; }
+body.dark-mode .intro, body.dark-mode .products, body.dark-mode .newsletter,
+body.dark-mode .selection, body.dark-mode .gift-grid, body.dark-mode .story { background-color: #1b1918 !important; }
+body.dark-mode .hero, body.dark-mode .hero-copy, body.dark-mode .feature-copy,
+body.dark-mode .message, body.dark-mode .opening { background-color: #2f2d36 !important; }
+body.dark-mode .utility, body.dark-mode .craft, body.dark-mode .quote,
+body.dark-mode .mast, body.dark-mode .banner { background-color: #3b3e48 !important; }
+body.dark-mode footer { background-color: #121010 !important; }
+body.dark-mode .values, body.dark-mode .corporate { background-color: #242120 !important; }
+
+/* text */
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode p, body.dark-mode span,
+body.dark-mode strong, body.dark-mode label, body.dark-mode a, body.dark-mode b, body.dark-mode i {
+    color: #eee6dc !important;
+}
+body.dark-mode em, body.dark-mode #homemade, body.dark-mode #language, body.dark-mode #moments,
+body.dark-mode .feature-copy em, body.dark-mode .section-title em, body.dark-mode #msg em { color: #c9a98f !important; }
+body.dark-mode .items article > p, body.dark-mode .gift-grid article > p, body.dark-mode .product-grid p,
+body.dark-mode .header nav .active, body.dark-mode nav .active { color: #e3a48f !important; }
+body.dark-mode .items article > div:last-child a, body.dark-mode .gift-grid article > a { color: #e3a48f !important; }
+body.dark-mode .text-link, body.dark-mode .note { border-color: #eee6dc !important; }
+body.dark-mode .items article > div:last-child, body.dark-mode aside a { border-color: #4a4440 !important; }
+
+/* buttons and forms */
+body.dark-mode .button, body.dark-mode .button-light { background-color: #eee6dc !important; }
+body.dark-mode .button, body.dark-mode .button span, body.dark-mode .button-light { color: #1b1918 !important; }
+body.dark-mode .newsletter input { color: #eee6dc !important; }
+body.dark-mode .newsletter form { border-color: #6b625b !important; }
+body.dark-mode .theme-toggle { border-color: #6b625b; }
+body.dark-mode .theme-floating { background: #2a2624; }
+
+/* hover card in dark mode */
+body.dark-mode .product-grid article.card-hover, body.dark-mode .items article.card-hover,
+body.dark-mode .gift-grid article.card-hover { background-color: #3b3e48 !important; }
+
+/* login page */
+body.dark-mode .login-container { background: #2a2624 !important; }
+body.dark-mode .login-container input { background: #1b1918; color: #eee6dc; border-color: #4a4440; }
+body.dark-mode .login-container .logo-icon { color: #fff !important; }
+body.dark-mode .login-container .login-btn { color: #141211 !important; }
+body.dark-mode .social-btn { background: #1b1918 !important; color: #eee6dc !important; border-color: #4a4440 !important; }
+body.dark-mode .divider span { background: #2a2624 !important; }
+
+/* ---------- Navbar hover (small rounded pill behind the link text) ---------- */
+header nav a, header .shop, header .menu-link {
+    position: relative;
+    z-index: 0;
+    transition: color 0.3s ease;
+}
+header nav a::before, header .shop::before, header .menu-link::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: 50%;
+    height: 38px;
+    transform: translateY(-50%);
+    border-radius: 20px;
+    background-color: transparent;
+    z-index: -1;
+    transition: background-color 0.3s ease;
+}
+header nav a:hover::before, header .shop:hover::before, header .menu-link:hover::before { background-color: #C4C3D0; }
+header nav a:hover, header .shop:hover, header .menu-link:hover { color: #21180f; font-style: italic; }
+body.dark-mode header nav a:hover::before, body.dark-mode header .shop:hover::before, body.dark-mode header .menu-link:hover::before { background-color: #3b3e48; }
+body.dark-mode header nav a:hover, body.dark-mode header .shop:hover, body.dark-mode header .menu-link:hover { color: #ffffff !important; }
+body.dark-mode .brand { color: #eee6dc !important; }
+
+/* ---------- Text grows a little when a card is hovered ---------- */
+.product-grid article h3, .product-grid article strong,
+.items article h2, .items article strong,
+.gift-grid article h2, .gift-grid article > span {
+    display: inline-block;
+    transform-origin: left center;
+    transition: transform 0.4s ease;
+}
+.product-grid article strong { transform-origin: right center; }
+.items article > div:last-child strong { transform-origin: left center; }
+.items article h2, .gift-grid article h2 { display: block; }
+.product-grid article.card-hover h3, .product-grid article.card-hover strong,
+.items article.card-hover h2, .items article.card-hover strong,
+.gift-grid article.card-hover h2, .gift-grid article.card-hover > span {
+    transform: scale(1.1);
+}
+
+
+/* =====================================================
+   Search bar (top strip)
+   ===================================================== */
+.utility { align-items: center; }
+.utility span { float: none; }
+.top_msg { padding-left: 0; }
+
+.search-form { display: flex; gap: 6px; }
+.search-form input {
+    width: 330px;
+    max-width: 100%;
+    padding: 6px 14px;
+    font-size: 12px;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    background: #f3f1ee;
+    color: #333;
+}
+.search-form button {
+    padding: 6px 14px;
+    font-size: 11px;
+    border: none;
+    border-radius: 20px;
+    background: #43454a;
+    color: #fff;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+}
+.search-form button:hover { background: #a7402e; }
+
+.search-info { margin: 0 0 25px; font-size: 14px; color: #a7402e; }
+.search-info a { text-decoration: underline; }
+.gift-page-info { padding: 0 7%; }
+.items-wrap .search-info { margin-top: 0; }
+.not-match { opacity: 0.3; }
+
+/* =====================================================
+   Navigation menu button (small screens)
+   ===================================================== */
+header { position: relative; }
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid #b9b2aa;
+    border-radius: 6px;
+    font-size: 22px;
+    width: 42px;
+    height: 38px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+@media (max-width: 720px) {
+    .menu-btn { display: block; }
+    .utility { flex-wrap: wrap; gap: 8px; justify-content: center !important; text-align: center; padding: 8px 10px !important; }
+    .utility .top_msg, .utility .right-msg { display: none; }
+    .search-form { width: 100%; }
+    .search-form input { flex: 1; width: auto; }
+
+    header nav.menu-open {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin: 0;
+        background: #fffdf9;
+        border-bottom: 1px solid #dfd5ca;
+        z-index: 50;
+    }
+    header nav.menu-open a { padding: 15px 7%; border-bottom: 1px solid #eee3d8; }
+}
+
+body.dark-mode .menu-btn { color: #eee6dc; border-color: #5a5350; }
+body.dark-mode header nav.menu-open { background-color: #242120 !important; border-color: #3a3532 !important; }
+body.dark-mode .search-form input { background: #2f2d36; color: #eee6dc; }
+body.dark-mode .search-info { color: #e3a48f; }
+
+/* =====================================================
+   Image slider (home page)
+   ===================================================== */
+.slider-section { padding: 80px 8%; text-align: center; background: #fffdf9; }
+.slider-section h2 { font: 500 44px 'Playfair Display', serif; margin: 0 0 35px; }
+.slider-section h2 em { color: #a7402e; }
+
+.slider {
+    position: relative;
+    max-width: 900px;
+    height: 480px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #222;
+}
+.slider img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.slider img.active { opacity: 1; }
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    border: none;
+    font-size: 22px;
+    padding: 12px 16px;
+    cursor: pointer;
+    z-index: 2;
+}
+.slide-btn:hover { background: rgba(0, 0, 0, 0.75); }
+.prev-btn { left: 0; }
+.next-btn { right: 0; }
+
+.dots { margin-top: 18px; }
+.dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background: #c9bfb5;
+    cursor: pointer;
+}
+.dot.active-dot { background: #a7402e; }
+.slider-note { font-size: 12px; color: #74645a; margin: 12px 0 0; }
+
+body.dark-mode .slider-section { background-color: #1b1918 !important; }
+
+@media (max-width: 720px) {
+    .slider { height: 300px; }
+    .slider-section { padding: 60px 5%; }
+    .slider-section h2 { font-size: 32px; }
+}
+
+/* =====================================================
+   Gallery preview (click on picture)
+   ===================================================== */
+.preview-box {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+}
+.preview-box.show { display: flex; }
+.preview-img { max-width: 90%; max-height: 90%; border-radius: 4px; }
+.preview-close { position: absolute; top: 15px; right: 28px; font-size: 42px; color: #fff; }
+
+/* =====================================================
+   Contact form (journal page) + newsletter error
+   ===================================================== */
+.contact { padding: 90px 8%; background: #fffdf9; text-align: center; }
+.contact > p { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #a7402e; margin: 0 0 15px; }
+.contact h2 { font: 500 44px 'Playfair Display', serif; margin: 0 0 35px; }
+.contact h2 em { color: #a7402e; }
+.contact form { max-width: 520px; margin: 0 auto; text-align: left; }
+.contact .field { margin-bottom: 18px; }
+.contact label { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.contact input, .contact textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #c9b9aa;
+    border-radius: 4px;
+    font: 14px 'DM Sans', sans-serif;
+    background: #fff;
+}
+.contact button {
+    background: #43454a;
+    color: #fff;
+    border: none;
+    padding: 13px 30px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.contact button:hover { background: #a7402e; }
+.error-msg { display: block; color: #c0392b; font-size: 12px; min-height: 14px; margin-top: 4px; }
+.newsletter .error-msg { color: #ffb3a7; }
+
+body.dark-mode .contact { background-color: #1b1918 !important; }
+body.dark-mode .contact input, body.dark-mode .contact textarea { background: #2f2d36; color: #eee6dc; border-color: #4a4440; }
+body.dark-mode .contact label { color: #eee6dc !important; }
+
+/* small screens: logo was too big for the header with the new buttons */
+@media (max-width: 720px) {
+    header .logo { font-size: 24px; letter-spacing: 0.06em; }
+    .theme-toggle { margin-left: 8px; }
+}

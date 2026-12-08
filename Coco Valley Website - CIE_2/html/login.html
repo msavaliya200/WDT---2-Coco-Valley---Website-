@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/theme.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .login-container {
+            background: rgb(44, 43, 43);
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 620px;
+            padding: 40px;
+        }
+
+        /* COCO VALLEY name at the top of the card */
+        .brand {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: #eadfdf;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #474545;
+        }
+
+        .brand i {
+            font-weight: 500;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #969695 0%, #3f3c39 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 30px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #eadfdf;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #e6e3e3;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #c8c0c0;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #c0c3d3;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .remember-forgot input[type="checkbox"] {
+            width: auto;
+            margin-right: 6px;
+            cursor: pointer;
+        }
+
+        .remember-forgot label {
+            margin: 0;
+            cursor: pointer;
+            color: #817b7b;
+        }
+
+        .forgot-link {
+            color: #6d6d70;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-link:hover {
+            color: #cdd2ae;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #d0ccc9 0%, #32302f 100%);
+            color: rgb(22, 21, 21);
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgb(193, 155, 226);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .signup-link {
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #bac4f5;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #f6f5f8;
+        }
+
+        .divider {
+            margin: 20px 0;
+            position: relative;
+            text-align: center;
+            color: #e9d8d8;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #474545;
+        }
+
+        .divider span {
+            position: relative;
+            background: rgb(56, 54, 54);
+            padding: 0 10px;
+            border: 1px solid #777474;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            border-color: #f7f8fa;
+            background: rgb(39, 38, 39);
+            color: white;
+        }
+
+        .error-msg {
+            display: block;
+            color: #ff8a80;
+            font-size: 12px;
+            margin-top: 5px;
+            min-height: 0;
+        }
+
+        #registerForm {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+
+            .brand {
+                font-size: 26px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2 class="brand">COCO <i>VALLEY</i></h2>
+
+        <div class="logo">
+            <div class="logo-icon">🔐</div>
+            <h1 id="pageTitle">Welcome Back</h1>
+            <p class="subtitle" id="pageSubtitle">Sign in to your account</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com">
+                <small class="error-msg" id="emailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••">
+                <small class="error-msg" id="passwordError"></small>
+            </div>
+
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox"> Remember me
+                </label>
+                <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Sign In</button>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <div class="social-login">
+                <button type="button" class="social-btn">𝒻</button>
+                <button type="button" class="social-btn">𝓰</button>
+                <button type="button" class="social-btn">t</button>
+            </div>
+
+            <p class="signup-link">
+                Don't have an account? <a href="#" id="showRegister">Sign up</a>
+            </p>
+        </form>
+
+        <!-- Registration form (hidden until "Sign up" is clicked) -->
+        <form id="registerForm" novalidate>
+            <div class="form-group">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" placeholder="Your name">
+                <small class="error-msg" id="regNameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">Email Address</label>
+                <input type="email" id="regEmail" placeholder="you@example.com">
+                <small class="error-msg" id="regEmailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="regMobile">Mobile Number</label>
+                <input type="text" id="regMobile" placeholder="10 digit mobile number" maxlength="10">
+                <small class="error-msg" id="regMobileError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" placeholder="At least 8 characters">
+                <small class="error-msg" id="regPasswordError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="regConfirm">Confirm Password</label>
+                <input type="password" id="regConfirm" placeholder="Re-enter password">
+                <small class="error-msg" id="regConfirmError"></small>
+            </div>
+
+            <button type="submit" class="login-btn">Register</button>
+
+            <p class="signup-link">
+                Already have an account? <a href="#" id="showLogin">Sign in</a>
+            </p>
+        </form>
+    </div>
+    <script src="../js/theme.js"></script>
+    <script src="../js/login.js"></script>
+</body>
+</html>
